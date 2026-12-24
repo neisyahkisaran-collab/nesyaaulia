@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="id" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Veloura University — Grow Beyond</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#302344;--plum:#72528e;--pink:#e9a8c8;--lilac:#eee5f7;--cream:#fffafd;--rose:#d987b2}
+    body{font-family:'DM Sans',sans-serif;color:var(--ink);background:#fffafd}
+    h1,h2,h3,.brand{font-family:'Playfair Display',serif}
+    .navbar{background:rgba(255,250,253,.92);backdrop-filter:blur(12px)}
+    .brand{font-weight:800;color:#694b86!important;font-size:1.35rem}
+    .nav-link{color:#59466b}
+    .btn-v{background:#76558f;color:white;border:0;border-radius:50px;padding:.8rem 1.35rem;font-weight:700}
+    .btn-v:hover{background:#593d70;color:white;transform:translateY(-2px)}
+    .hero{position:relative;overflow:hidden;background:linear-gradient(125deg,#f7eafa 0%,#fce8f1 52%,#fff5ed 100%);min-height:660px;display:flex;align-items:center}
+    .hero:before,.hero:after{content:"";position:absolute;border-radius:50%;filter:blur(1px);opacity:.65}
+    .hero:before{width:330px;height:330px;background:#e6c9f1;right:-80px;top:-100px}
+    .hero:after{width:210px;height:210px;background:#f3c4d9;left:-90px;bottom:-80px}
+    .hero-content{position:relative;z-index:2}
+    .eyebrow{letter-spacing:.17em;text-transform:uppercase;color:#986ca8;font-size:.75rem;font-weight:800}
+    .hero h1{font-size:clamp(3rem,6vw,5.5rem);line-height:1.05;color:#3b2a4e}
+    .hero h1 span{color:#b875a7;font-style:italic}
+    .hero-art{position:relative;z-index:2;min-height:390px;display:grid;place-items:center}
+    .orbit{width:min(390px,85vw);aspect-ratio:1;border-radius:50%;background:linear-gradient(145deg,#e5d4f2,#f7cfe0);position:relative;box-shadow:0 25px 70px #a17eb533}
+    .orbit:before{content:"";position:absolute;inset:32px;border:1px solid #fff9;border-radius:50%}
+    .book{position:absolute;width:190px;height:235px;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-8deg);background:linear-gradient(145deg,#fff,#f8e8f2);border-radius:12px 22px 22px 12px;box-shadow:18px 20px 35px #77558b44;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px}
+    .book:after{content:"";position:absolute;left:15px;top:0;bottom:0;width:2px;background:#e6c9e1}
+    .book strong{font:700 2rem 'Playfair Display';color:#78558d}
+    .spark{position:absolute;color:#fff;font-size:2.4rem;text-shadow:0 4px 15px #a77eb7}
+    .s1{top:9%;left:14%}.s2{right:9%;top:27%;font-size:1.7rem}.s3{bottom:12%;left:22%;font-size:1.8rem}
+    .section-kicker{color:#b477a4;text-transform:uppercase;letter-spacing:.16em;font-size:.75rem;font-weight:800}
+    .section-title{font-size:clamp(2rem,4vw,3.1rem);color:#3b2a4e}
+    .soft-card{background:white;border:1px solid #f0e5f2;border-radius:24px;box-shadow:0 12px 35px #5b3c6b0c}
+    .stat{font-size:2.4rem;font-weight:800;color:#9869a9}
+    .program-card{transition:.25s;height:100%;cursor:pointer}
+    .program-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px #78558d20;border-color:#d8b5df}
+    .program-icon{width:58px;height:58px;border-radius:18px;background:#f4eafa;display:grid;place-items:center;font-size:1.7rem}
+    .pill{border-radius:30px;border:1px solid #e7d8ed;color:#78558d;background:white;padding:.55rem 1rem}
+    .pill.active,.pill:hover{background:#78558d;color:white}
+    .feature{background:linear-gradient(135deg,#76558f,#a77cac);color:white;border-radius:28px;overflow:hidden}
+    .feature .big-quote{font:700 5rem 'Playfair Display';line-height:.8;color:#f6dced}
+    .event-date{background:#f5eafa;color:#805b94;border-radius:15px;text-align:center;padding:12px;min-width:68px}
+    .footer{background:#332541;color:#f9effa}
+    .footer a{color:#f2cce3;text-decoration:none}
+    [data-bs-theme="dark"] body{background:#211a2b;color:#f7edf8}
+    [data-bs-theme="dark"] .navbar{background:#281f33}
+    [data-bs-theme="dark"] .nav-link{color:#f0dff3}
+    [data-bs-theme="dark"] .soft-card,[data-bs-theme="dark"] .program-card{background:#30253b;color:#f8effa;border-color:#594665}
+    [data-bs-theme="dark"] .section-title,[data-bs-theme="dark"] .hero h1{color:#f8eafa}
+    [data-bs-theme="dark"] .hero{background:linear-gradient(125deg,#352640,#49304b,#523746)}
+    [data-bs-theme="dark"] .hero p{color:#f4e9f5!important}
+    [data-bs-theme="dark"] .pill{background:#382b45;color:#f5e8f7;border-color:#695276}
+    [data-bs-theme="dark"] .pill.active{background:#b27db1}
+    [data-bs-theme="dark"] .book{background:#3c2c49}
+    [data-bs-theme="dark"] .book strong{color:#f1cce6}
+    @media(max-width:767px){.hero{min-height:auto;padding:75px 0 35px}.hero-art{min-height:310px}.orbit{width:290px}.book{width:150px;height:190px}.hero h1{font-size:3.1rem}}
+  </style>
+</head>
+<body>
+<nav class="navbar navbar-expand-lg sticky-top border-bottom border-light-subtle">
+  <div class="container py-2">
+    <a class="navbar-brand brand" href="#">✿ VELOURA</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+    <div class="collapse navbar-collapse" id="nav">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#tentang">Tentang</a></li>
+        <li class="nav-item"><a class="nav-link" href="#program">Program</a></li>
+        <li class="nav-item"><a class="nav-link" href="#kampus">Kehidupan kampus</a></li>
+        <li class="nav-item"><button class="btn btn-sm btn-outline-secondary rounded-pill me-lg-2" id="themeBtn">☾ Mode malam</button></li>
+        <li class="nav-item"><button class="btn btn-v btn-sm" data-bs-toggle="modal" data-bs-target="#daftar">Jelajahi kampus ↗</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="container hero-content">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6">
+        <div class="eyebrow mb-3">A place to bloom · Since 1998</div>
+        <h1 class="mb-4">Temukan versi terbaik <span>dirimu.</span></h1>
+        <p class="lead text-secondary mb-4">Belajar, bertumbuh, dan ciptakan perubahan bersama komunitas yang percaya pada setiap kemungkinan.</p>
+        <a href="#program" class="btn btn-v me-2">Temukan program <span>→</span></a>
+        <a href="#tentang" class="btn btn-outline-dark rounded-pill px-4 py-3">Kenali Veloura</a>
+        <div class="d-flex gap-4 mt-5 small text-secondary"><span>✦ Pembelajaran kreatif</span><span>✦ Masa depan cerah</span></div>
+      </div>
+      <div class="col-lg-6">
+        <div class="hero-art">
+          <div class="orbit"><span class="spark s1">✦</span><span class="spark s2">✧</span><span class="spark s3">✿</span><div class="book"><strong>Dream<br>Learn<br>Bloom.</strong></div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="tentang" class="py-5">
+  <div class="container py-4">
+    <div class="row align-items-end mb-4">
+      <div class="col-lg-7"><div class="section-kicker mb-2">Veloura in numbers</div><h2 class="section-title">Ruang untuk tumbuh tanpa batas.</h2></div>
+      <div class="col-lg-5 text-secondary">Kami menghadirkan lingkungan belajar yang suportif, kolaboratif, dan dekat dengan dunia nyata.</div>
+    </div>
+    <div class="row g-3">
+      <div class="col-6 col-lg-3"><div class="soft-card p-4 h-100"><div class="stat count" data-target="5200">0</div><div class="text-secondary">Mahasiswa aktif</div></div></div>
+      <div class="col-6 col-lg-3"><div class="soft-card p-4 h-100"><div class="stat count" data-target="18">0</div><div class="text-secondary">Program studi</div></div></div>
+      <div class="col-6 col-lg-3"><div class="soft-card p-4 h-100"><div class="stat count" data-target="240">0</div><div class="text-secondary">Dosen & peneliti</div></div></div>
+      <div class="col-6 col-lg-3"><div class="soft-card p-4 h-100"><div class="stat count" data-target="94">0</div><div class="text-secondary">Mitra industri (%)</div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="program" class="py-5" style="background:linear-gradient(180deg,#fff7fc,#f8f1fb)">
+  <div class="container py-4">
+    <div class="text-center mb-4"><div class="section-kicker mb-2">Find your path</div><h2 class="section-title">Program yang membuka peluang.</h2><p class="text-secondary">Pilih bidang yang paling membuatmu penasaran.</p></div>
+    <div class="d-flex justify-content-center flex-wrap gap-2 mb-4" id="filters">
+      <button class="pill active" data-filter="all">Semua</button><button class="pill" data-filter="tech">Teknologi</button><button class="pill" data-filter="business">Bisnis</button><button class="pill" data-filter="creative">Kreatif</button>
+    </div>
+    <div class="row g-4" id="programList">
+      <div class="col-md-6 col-lg-4 program-wrap" data-category="tech"><article class="soft-card program-card p-4" data-name="Sistem Informasi" data-desc="Menghubungkan teknologi, data, dan kebutuhan organisasi untuk menciptakan solusi digital." data-career="Analis sistem, business analyst, konsultan teknologi"><div class="program-icon mb-4">⌘</div><div class="section-kicker">Teknologi</div><h3 class="h4 mt-2">Sistem Informasi</h3><p class="text-secondary">Merancang solusi digital yang berdampak bagi banyak orang.</p><span class="small fw-bold">Lihat detail ↗</span></article></div>
+      <div class="col-md-6 col-lg-4 program-wrap" data-category="tech"><article class="soft-card program-card p-4" data-name="Informatika" data-desc="Mempelajari pemrograman, kecerdasan buatan, dan pengembangan aplikasi." data-career="Software developer, web developer, AI engineer"><div class="program-icon mb-4">✳</div><div class="section-kicker">Teknologi</div><h3 class="h4 mt-2">Informatika</h3><p class="text-secondary">Mengubah ide menjadi aplikasi dan teknologi masa depan.</p><span class="small fw-bold">Lihat detail ↗</span></article></div>
+      <div class="col-md-6 col-lg-4 program-wrap" data-category="business"><article class="soft-card program-card p-4" data-name="Manajemen" data-desc="Mengembangkan kemampuan memimpin, menyusun strategi, dan mengelola organisasi." data-career="Manajer, entrepreneur, analis bisnis"><div class="program-icon mb-4">↗</div><div class="section-kicker">Bisnis</div><h3 class="h4 mt-2">Manajemen</h3><p class="text-secondary">Belajar membangun gagasan menjadi usaha yang berkelanjutan.</p><span class="small fw-bold">Lihat detail ↗</span></article></div>
+      <div class="col-md-6 col-lg-4 program-wrap" data-category="business"><article class="soft-card program-card p-4" data-name="Akuntansi" data-desc="Memahami informasi keuangan, audit, dan pengambilan keputusan berbasis data." data-career="Akuntan, auditor, analis keuangan"><div class="program-icon mb-4">◈</div><div class="section-kicker">Bisnis</div><h3 class="h4 mt-2">Akuntansi</h3><p class="text-secondary">Membaca angka untuk membantu keputusan yang lebih baik.</p><span class="small fw-bold">Lihat detail ↗</span></article></div>
+      <div class="col-md-6 col-lg-4 program-wrap" data-category="creative"><article class="soft-card program-card p-4" data-name="Desain Komunikasi Visual" data-desc="Mengeksplorasi visual, ilustrasi, tipografi, dan strategi komunikasi kreatif." data-career="Desainer grafis, art director, ilustrator"><div class="program-icon mb-4">✎</div><div class="section-kicker">Kreatif</div><h3 class="h4 mt-2">Desain Komunikasi Visual</h3><p class="text-secondary">Menyampaikan cerita dan ide melalui karya visual.</p><span class="small fw-bold">Lihat detail ↗</span></article></div>
+      <div class="col-md-6 col-lg-4 program-wrap" data-category="creative"><article class="soft-card program-card p-4" data-name="Ilmu Komunikasi" data-desc="Mempelajari media, hubungan masyarakat, jurnalistik, dan komunikasi digital." data-career="Public relations, content strategist, jurnalis"><div class="program-icon mb-4">◎</div><div class="section-kicker">Kreatif</div><h3 class="h4 mt-2">Ilmu Komunikasi</h3><p class="text-secondary">Menciptakan pesan yang menghubungkan banyak perspektif.</p><span class="small fw-bold">Lihat detail ↗</span></article></div>
+    </div>
+  </div>
+</section>
+
+<section id="kampus" class="py-5">
+  <div class="container py-4">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-6"><div class="feature p-5 h-100 d-flex flex-column justify-content-between"><div><div class="big-quote">“</div><h2 class="display-6">Belajar bukan hanya tentang hari ini, tetapi tentang semua hal yang bisa kamu ciptakan esok.</h2></div><p class="mb-0 mt-4 text-white-50">— Filosofi pembelajaran Veloura</p></div></div>
+      <div class="col-lg-6"><div class="section-kicker mb-2">Beyond the classroom</div><h2 class="section-title mb-4">Pengalaman yang membuat cerita.</h2>
+        <div class="soft-card p-3 mb-3 d-flex gap-3 align-items-center"><div class="event-date"><b>12</b><br><small>JAN</small></div><div><b>Open Campus Day</b><div class="small text-secondary">Kenali lingkungan dan komunitas kampus.</div></div><span class="ms-auto">↗</span></div>
+        <div class="soft-card p-3 mb-3 d-flex gap-3 align-items-center"><div class="event-date"><b>08</b><br><small>FEB</small></div><div><b>Creative Week</b><div class="small text-secondary">Pameran karya dan ide mahasiswa.</div></div><span class="ms-auto">↗</span></div>
+        <div class="soft-card p-3 d-flex gap-3 align-items-center"><div class="event-date"><b>21</b><br><small>MAR</small></div><div><b>Future Talk</b><div class="small text-secondary">Berbagi wawasan bersama praktisi industri.</div></div><span class="ms-auto">↗</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-5">
+  <div class="container"><div class="soft-card p-4 p-lg-5 text-center" style="background:linear-gradient(120deg,#f3e6f8,#fce9f1)">
+    <div class="section-kicker mb-2">Your next chapter starts here</div><h2 class="section-title">Siap memulai perjalananmu?</h2><p class="text-secondary mb-4">Kenali program dan temukan ruang untuk berkembang.</p><button class="btn btn-v" data-bs-toggle="modal" data-bs-target="#daftar">Tertarik bergabung? ↗</button>
+  </div></div>
+</section>
+
+<footer class="footer py-4">
+  <div class="container"><div class="row align-items-center gy-3"><div class="col-md-6"><div class="brand text-white">✿ VELOURA UNIVERSITY</div><small class="text-white-50">Learn with purpose. Bloom with confidence.</small></div><div class="col-md-6 text-md-end"><small>Dibuat oleh <b>Neisya Aulia Batubara</b> · 25220207 · SI 3G<br>Mata Kuliah Desain Web</small></div></div><hr class="border-light opacity-25"><div class="small text-white-50">© 2026 Veloura University. Website demonstrasi untuk tugas perkuliahan.</div></div>
+</footer>
+
+<div class="modal fade" id="detailModal" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><div class="modal-content rounded-4 border-0"><div class="modal-header border-0"><h5 class="modal-title" id="detailTitle">Program studi</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><p id="detailDesc"></p><div class="small fw-bold">Prospek karier</div><p id="detailCareer" class="text-secondary mb-0"></p></div></div></div></div>
+<div class="modal fade" id="daftar" tabindex="-1"><div class="modal-dialog modal-dialog-centered"><form class="modal-content rounded-4 border-0" id="interestForm"><div class="modal-header border-0"><h5 class="modal-title">Sampaikan minatmu</h5><button class="btn-close" data-bs-dismiss="modal"></button></div><div class="modal-body"><label class="form-label" for="visitorName">Nama</label><input class="form-control mb-3" id="visitorName" required><label class="form-label" for="visitorEmail">Email</label><input class="form-control mb-3" type="email" id="visitorEmail" required><label class="form-label" for="visitorProgram">Program pilihan</label><select class="form-select" id="visitorProgram" required><option value="">Pilih program</option><option>Sistem Informasi</option><option>Informatika</option><option>Manajemen</option><option>Akuntansi</option><option>Desain Komunikasi Visual</option><option>Ilmu Komunikasi</option></select><small class="text-secondary d-block mt-3">Formulir ini hanya simulasi untuk demonstrasi website.</small></div><div class="modal-footer border-0"><button class="btn btn-v">Kirim minat</button></div></form></div></div>
+<div class="toast-container position-fixed bottom-0 end-0 p-3"><div class="toast" id="notice"><div class="toast-body">Terima kasih! Formulir demonstrasi berhasil diperiksa ✿</div></div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Filter kategori program studi
+  document.querySelectorAll('#filters [data-filter]').forEach(button=>{
+    button.addEventListener('click',()=>{
+      document.querySelectorAll('#filters [data-filter]').forEach(b=>b.classList.remove('active'));
+      button.classList.add('active');
+      document.querySelectorAll('.program-wrap').forEach(card=>{
+        card.classList.toggle('d-none',button.dataset.filter!=='all' && card.dataset.category!==button.dataset.filter);
+      });
+    });
+  });
+  // Detail program studi
+  document.querySelectorAll('.program-card').forEach(card=>{
+    card.addEventListener('click',()=>{
+      document.getElementById('detailTitle').textContent=card.dataset.name;
+      document.getElementById('detailDesc').textContent=card.dataset.desc;
+      document.getElementById('detailCareer').textContent=card.dataset.career;
+      bootstrap.Modal.getOrCreateInstance(document.getElementById('detailModal')).show();
+    });
+  });
+  // Mode terang dan malam
+  document.getElementById('themeBtn').addEventListener('click',()=>{
+    const root=document.documentElement;
+    const dark=root.getAttribute('data-bs-theme')==='dark';
+    root.setAttribute('data-bs-theme',dark?'light':'dark');
+    document.getElementById('themeBtn').textContent=dark?'☾ Mode malam':'☀ Mode terang';
+  });
+  // Animasi angka ketika bagian statistik terlihat
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;
+      const el=entry.target,target=Number(el.dataset.target),start=performance.now(),duration=1300;
+      const tick=now=>{
+        const progress=Math.min((now-start)/duration,1);
+        el.textContent=Math.round(target*(1-Math.pow(1-progress,3))).toLocaleString('id-ID')+(target===94?'%':'+');
+        if(progress<1)requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);observer.unobserve(el);
+    });
+  },{threshold:.5});
+  document.querySelectorAll('.count').forEach(el=>observer.observe(el));
+  // Validasi form simulasi
+  document.getElementById('interestForm').addEventListener('submit',event=>{
+    event.preventDefault();
+    if(!event.target.reportValidity())return;
+    bootstrap.Modal.getInstance(document.getElementById('daftar')).hide();
+    event.target.reset();
+    bootstrap.Toast.getOrCreateInstance(document.getElementById('notice')).show();
+  });
+</script>
+</body>
+</html>
